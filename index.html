@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Timesheet Converter</title>
+    <script type="module" src="/src/main.ts" defer></script>
+  </head>
+
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <h1>Timesheet Converter</h1>
+        <p class="subtitle">Clockify Detailed <code>.xlsx</code> &rarr; timesheet <code>.csv</code></p>
+      </header>
+
+      <!-- Drop zone -->
+      <section id="dropzone" class="dropzone">
+        <div class="dropzone-inner">
+          <div class="drop-icon">&#8681;</div>
+          <p class="drop-title">Drag &amp; drop an <strong>.xlsx</strong> file here</p>
+          <p class="drop-or">or</p>
+          <button id="browse-btn" class="btn">Browse&hellip;</button>
+          <p id="source-name" class="source-name"></p>
+        </div>
+      </section>
+
+      <p id="error" class="error" hidden></p>
+
+      <!-- Unknown project warning -->
+      <section id="unknown-box" class="unknown-box" hidden>
+        <p class="unknown-title">&#9888; Unmapped project codes</p>
+        <p class="unknown-sub">These codes had no mapping and were passed through unchanged. Add names below, then reconvert.</p>
+        <div id="unknown-list" class="unknown-list"></div>
+      </section>
+
+      <!-- Result -->
+      <section id="result" class="result" hidden>
+        <div class="result-bar">
+          <span id="row-count" class="row-count"></span>
+          <button id="export-btn" class="btn btn-primary">Export CSV&hellip;</button>
+        </div>
+        <div class="table-wrap">
+          <table id="preview-table" class="preview">
+            <thead>
+              <tr><th>Project</th><th>Notes</th><th>Person</th><th>Date</th><th>Hours</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Mapping editor -->
+      <section class="mapping">
+        <div class="mapping-head">
+          <h2>Project name mapping</h2>
+          <span id="mapping-status" class="mapping-status"></span>
+        </div>
+        <p class="mapping-help">Left = code as it appears in the xlsx <code>Project</code> column. Right = full name written to the CSV.</p>
+        <table class="mapping-table">
+          <thead>
+            <tr><th>Code</th><th>Full name</th><th></th></tr>
+          </thead>
+          <tbody id="mapping-body"></tbody>
+        </table>
+        <div class="mapping-actions">
+          <button id="add-mapping-btn" class="btn">+ Add row</button>
+          <button id="save-mapping-btn" class="btn btn-primary">Save mappings</button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
